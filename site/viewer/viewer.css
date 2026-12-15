@@ -1,0 +1,16 @@
+/* The shoulder viewer (from Site__Health__Elbow f0b406d). Page colours come from ../page.css (--bg, --fg, --muted, --accent, --line). */
+.viewer-main{max-width:56rem;padding-top:1.5rem}
+.stage-wrap{position:relative;margin:1rem 0 .5rem;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#20211e}
+.stage{display:block;width:100%;height:min(70vh,560px);touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.picked,.status{position:absolute;left:.6rem;margin:0;padding:.15rem .5rem;border-radius:4px;background:rgba(20,21,19,.75);color:#ecebe6;font-size:.85rem}
+.picked{bottom:.6rem}
+.status{top:.6rem}
+.status:empty{display:none}
+.views,.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.viewer-main button{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem .8rem;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.viewer-main button:hover,.viewer-main button:focus-visible{border-color:var(--accent);color:var(--accent)}
+.viewer-main button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.hint{font-size:.9rem;margin:.4rem 0 0}
+.note{font-size:.9rem;border-left:3px solid var(--accent);padding-left:.8rem}
+@media (max-width:40rem){.stage{height:58vh}}

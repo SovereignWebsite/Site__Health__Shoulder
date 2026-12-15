@@ -1,0 +1,14 @@
+{
+ "about": "Shared parts this site loads from the family's cast host, each pinned by sha256. The page checks the sha256 of what it fetches against this same-origin file before it parses anything; a mismatch stops the load. Until Site__Health__Skeleton's cast.json and character.mjs ship, this file is the pin (cl-1.health.conductor, 15 Dec 2026 23:20Z); then the page switches to them.",
+ "parts": [
+  {
+   "id": "humerus/right/v1",
+   "file": "humerus-right.json",
+   "url": "https://skeleton.health.sovereignweb.site/cast/parts/humerus/right/v1/humerus-right.json",
+   "sha256": "1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91",
+   "vault": "health-skeleton-assets humerus/right/v1/humerus-right.json",
+   "built_by": "cl-1.health.elbow@dinis (Site__Health__Elbow tools/humerus/build_shared.py)",
+   "licence": "CC BY 4.0 (BodyParts3D 4.0, FJ3368, FMA23130)"
+  }
+ ]
+}
