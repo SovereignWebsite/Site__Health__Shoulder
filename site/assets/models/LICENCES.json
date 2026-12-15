@@ -1,0 +1,16 @@
+{
+ "about": "Source and licence of every model file in this folder.",
+ "files": [
+  {
+   "path": "shoulder-right.json",
+   "built_by": "tools/shoulder/build.py (unchanged meshes, converted to the family frame and to integer 0.1 mm positions)",
+   "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+   "source_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+   "vault_copy": "health-shoulder-assets bp3d-4.0/obj_99/ (docs/vault.md)",
+   "parts": "FJ3384 right scapula (FMA13395), FJ3362 right clavicle (FMA13322); context: FJ3290 manubrium (FMA7486), FJ3178 body of sternum (FMA7487), FJ3334, FJ3336, FJ3338 right ribs 1 to 3 (FMA7857, FMA7882, FMA7909)",
+   "licence": "CC BY 4.0",
+   "licence_page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+  }
+ ]
+}

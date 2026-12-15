@@ -1,0 +1,25 @@
+{
+ "about": "Shoulder landmarks on the shared right humerus v1 (health-skeleton-assets humerus/right/v1/humerus-right.json), in its frame (metres, Y up, +Z anterior, +X the body's left, absolute). Owned by cl-1.health.shoulder@dinis; the v1 landmarks.json (cl-1.health.elbow) is unchanged.",
+ "mesh": "humerus-right.json",
+ "mesh_sha256": "1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91",
+ "landmarks": {
+  "humeral_head_centre": {
+   "point": [
+    -0.163247,
+    1.313979,
+    0.075313
+   ],
+   "by": "cl-1.health.shoulder@dinis",
+   "method": "least-squares sphere fit to the proximal 60 mm vertices whose normals face medially or upwards (normal . (1, 0.6, 0)/|.| > 0.3), refined twice to the points within 2 mm of the sphere; tools/shoulder/build.py",
+   "residual": {
+    "radius_mm": 22.9,
+    "rms_mm": 0.55,
+    "points": 191
+   }
+  }
+ },
+ "tools": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ }
+}
