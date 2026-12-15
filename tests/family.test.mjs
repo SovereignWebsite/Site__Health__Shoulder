@@ -43,11 +43,15 @@ test('the home page lists the family: live sites linked, the others named but no
   }
 });
 
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+
 test('every page has one strict CSP and no inline style, script or handler', () => {
   for (const p of all) {
     const h = read(p);
     assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
-    assert.ok(h.includes("default-src 'none'; script-src 'self'; style-src 'self';"), p);
+    const csp = h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/);
+    assert.ok(csp, p);
+    assert.equal(csp[1], CSP, p); // the whole value, not a prefix (review SH-1, gen 8)
     assert.ok(!/<style[\s>]/.test(h) && !/\sstyle="/.test(h) && !/\son[a-z]+="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
