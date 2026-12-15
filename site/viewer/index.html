@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://skeleton.health.sovereignweb.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoulder viewer: Shoulder</title>
+<meta name="description" content="The right shoulder in 3D: the scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shoulder">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://shoulder.health.sovereignweb.site/viewer/">
+<meta property="og:title" content="Shoulder viewer: Shoulder">
+<meta property="og:description" content="The right shoulder in 3D: the scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.">
+<meta property="og:image" content="https://shoulder.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shoulder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shoulder viewer: Shoulder">
+<meta name="twitter:description" content="The right shoulder in 3D: the scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.">
+<meta name="twitter:image" content="https://shoulder.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://shoulder.health.sovereignweb.site/viewer/">
+<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Shoulder</a>
+  <nav class="own" aria-label="This site">
+    <a href="/viewer/" aria-current="page">Viewer</a>
+    <a href="/start/">Start here</a>
+  </nav>
+</header>
+<main id="main" class="viewer-main">
+<h1>The shoulder in 3D</h1>
+<p>The right scapula (shoulder blade), clavicle (collarbone) and humerus (upper arm bone) of one adult reference anatomy, with the top of the breastbone and the first three ribs faded behind them. Click or tap a bone to name it. Drag to turn the view; scroll or pinch to zoom.</p>
+<div class="stage-wrap">
+  <canvas id="stage" class="stage" aria-label="3D view of the right shoulder: scapula, clavicle and humerus" role="img"></canvas>
+  <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
+  <p id="status" class="status" aria-live="polite">Loading the bones.</p>
+</div>
+<div class="views" role="group" aria-label="Views">
+  <button type="button" data-view="front">Front</button>
+  <button type="button" data-view="back">Back</button>
+  <button type="button" data-view="side">Side (lateral)</button>
+  <button type="button" data-view="above">From above</button>
+  <button type="button" data-view="glenoid">Into the socket</button>
+</div>
+<p class="hint">"Into the socket" fades the humerus and looks at the glenoid, the shallow socket on the scapula that the head of the humerus sits against.</p>
+<h2>What this version shows, and what it does not</h2>
+<ul class="plain">
+<li><strong>Still bones, as scanned.</strong> No joint moves yet. The next version adds the three shoulder rotations of the Rajagopal 2016 model, which the Simulation site uses: arm_flex_r (flexion positive), arm_add_r (adduction positive, abduction negative) and arm_rot_r (internal rotation positive).</li>
+<li><strong>The scapula and clavicle will not move with the arm in that version.</strong> The Rajagopal model has no scapula or clavicle of its own: its shoulder is one ball-and-socket joint between the humerus and the trunk, and its authors note that it does not capture complex scapular motion (Rajagopal and others 2016, section II.A). In a person the shoulder blade also turns as the arm rises: Ludewig and others 2009 measured about 2.1 to 2.4 degrees of humerus movement for each degree of scapular upward rotation. A labelled approximation of that may follow later.</li>
+<li><strong>The humeral head centre</strong> is fitted here as the centre of a sphere matched to the joint surface of the humerus (radius about 23 mm, fitting to within about 0.6 mm). It lies about 1 mm off the glenoid surface in this anatomy, so the bones sit together as scanned.</li>
+<li><strong>Not modelled:</strong> cartilage, the labrum, ligaments, muscles and the rotator cuff.</li>
+</ul>
+<h2>Sources and credits</h2>
+<ul class="plain">
+<li>Bones: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (release 4.0; right scapula FMA13395, right clavicle FMA13322, right humerus FMA23130; manubrium FMA7486, body of sternum FMA7487, right ribs 1 to 3 FMA7857, FMA7882, FMA7909). Converted to metres; no other change to the shapes.</li>
+<li>The humerus is the health family's shared copy, loaded from the Skeleton site and checked against its recorded fingerprint (sha256) before use.</li>
+<li>Model: Rajagopal and others 2016, <a href="https://doi.org/10.1109/TBME.2016.2586891">Full-body musculoskeletal model for muscle-driven simulation of human gait</a>, IEEE Transactions on Biomedical Engineering 63(10):2068 to 2079.</li>
+<li>Scapular rhythm: Ludewig and others 2009, <a href="https://doi.org/10.2106/JBJS.G.01483">Motion of the shoulder complex during multiplanar humeral elevation</a>, Journal of Bone and Joint Surgery (American) 91(2):378 to 389.</li>
+<li>3D: three.js r180 (MIT).</li>
+</ul>
+<p class="note">One adult reference anatomy, the right shoulder. Information, not medical advice: for a shoulder problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/">Home</a>
+  <a href="/start/">Start here</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Shoulder">github.com/SovereignWebsite/Site__Health__Shoulder</a>.</footer>
+</main>
+</body>
+</html>
