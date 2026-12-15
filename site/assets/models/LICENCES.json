@@ -10,7 +10,8 @@
    "parts": "FJ3384 right scapula (FMA13395), FJ3362 right clavicle (FMA13322); context: FJ3290 manubrium (FMA7486), FJ3178 body of sternum (FMA7487), FJ3334, FJ3336, FJ3338 right ribs 1 to 3 (FMA7857, FMA7882, FMA7909)",
    "licence": "CC BY 4.0",
    "licence_page": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
-   "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+   "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "sha256": "cfa8a76657d6b2fa7c7aeb57456ac883d39362f5eaee8306fc71b77cc45ecf9c"
   }
  ]
 }

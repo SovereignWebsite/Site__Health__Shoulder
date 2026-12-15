@@ -29,7 +29,7 @@ test('the humerus is pinned to the shared v1 file on the cast host only', () => 
   assert.equal(parts.parts.length, 1);
   const h = parts.parts[0];
   assert.equal(h.sha256, '1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91');
-  assert.equal(new URL(h.url).origin, 'https://skeleton.health.sovereignweb.site');
+  assert.equal(h.url, 'https://skeleton.health.sovereignweb.site/cast/parts/humerus/right/v1/humerus-right.json'); // the full URL (SV-3)
   assert.equal(model.humerus.sha256, h.sha256);
   assert.equal(marks.mesh_sha256, h.sha256);
 });
@@ -47,9 +47,12 @@ test('the viewer uses the fitted head centre, and the head sits against the glen
   assert.ok(gap > -1 && gap < 5, `gap ${gap.toFixed(1)} mm`);
 });
 
-test('the model file is recorded in LICENCES.json with its source and credit', () => {
+test('the model file is recorded in LICENCES.json with its sha256, source and credit', () => {
   const l = JSON.parse(read('site/assets/models/LICENCES.json'));
   const f = l.files.find((x) => x.path === 'shoulder-right.json');
+  const sha = createHash('sha256').update(readFileSync(join(root, 'site/assets/models/shoulder-right.json'))).digest('hex');
+  assert.equal(f.sha256, sha); // an edited position fails here (SV-4)
+  assert.equal(f.sha256, 'cfa8a76657d6b2fa7c7aeb57456ac883d39362f5eaee8306fc71b77cc45ecf9c');
   assert.equal(f.source_sha256, model.source.sha256);
   assert.equal(f.licence, 'CC BY 4.0');
   assert.ok(f.credit.startsWith('BodyParts3D'));

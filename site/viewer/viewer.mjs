@@ -3,6 +3,7 @@
 // against its sha256 pin in /assets/models/parts.json before it is parsed. Still bones; no rig yet.
 // Everything runs in the browser; nothing is stored. Orbit and picking follow Site__Health__Elbow's viewer.
 import * as THREE from '../assets/vendor/three/0.180.0/three.module.min.js';
+import { loadPinned } from './pinned.mjs';
 
 const MODEL = '../assets/models/shoulder-right.json';
 const PARTS = '../assets/models/parts.json';
@@ -55,16 +56,6 @@ function addBone(name, bone, context) {
   meshes[name] = m;
   info[name] = bone;
   scene.add(m);
-}
-
-// Fetch a shared part, check its sha256 against the same-origin pin, then parse. A mismatch stops the load.
-export async function loadPinned(part, fetchImpl = fetch) {
-  const res = await fetchImpl(part.url, { credentials: 'omit', mode: 'cors' });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const bytes = await res.arrayBuffer();
-  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
-  if (hex !== part.sha256) throw new Error('sha256 mismatch');
-  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 // Orbit about a target: drag to turn, wheel or pinch to zoom. No library.

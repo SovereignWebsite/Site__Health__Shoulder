@@ -60,7 +60,9 @@ for name, fj, role in BONES:
 # Humeral head centre: a least-squares sphere fit to the articular surface of the shared humerus.
 # Articular surface, approximated: vertices in the proximal 60 mm whose outward normal faces the glenoid side
 # (medial, +X for the right arm, or upwards) by more than the shaft's direction; then refined to the points within
-# 2 mm of the first sphere, twice. A geometric approximation, not a landmark from a paper.
+# 2 mm of the first sphere, twice. A geometric approximation, not a landmark from a paper. The centre is sensitive to
+# these selection settings (cl-1.google.dev gen 8 found a looser selection moves it by 7.8 mm), so they are fixed here
+# and recorded, with the fit before and after trimming, in the landmark's method and residual.
 h = json.loads(hum_path.read_text())
 HV = np.array(h['positions'], float).reshape(-1, 3) * h['scale']
 HF = np.array(h['indices'], int).reshape(-1, 3)
@@ -81,6 +83,7 @@ def sphere(P):
     return c, float(np.sqrt(sol[3] + c @ c))
 
 c, r = sphere(P)
+first = dict(points=int(len(P)), rms_mm=round(float(np.sqrt(((np.linalg.norm(P - c, axis=1) - r) ** 2).mean())) * 1000, 2))
 for _ in range(2):
     keep = np.abs(np.linalg.norm(P - c, axis=1) - r) < 0.002
     P = P[keep]
@@ -95,8 +98,9 @@ landmarks = dict(
     landmarks=dict(humeral_head_centre=dict(
         point=r6(c), by='cl-1.health.shoulder@dinis',
         method='least-squares sphere fit to the proximal 60 mm vertices whose normals face medially or upwards '
-               '(normal . (1, 0.6, 0)/|.| > 0.3), refined twice to the points within 2 mm of the sphere; tools/shoulder/build.py',
-        residual=dict(radius_mm=round(r * 1000, 1), rms_mm=round(rms * 1000, 2), points=int(len(P))))),
+               '(normal . (1, 0.6, 0)/|.| > 0.3), refined twice to the points within 2 mm of the sphere; sensitive to these settings; tools/shoulder/build.py',
+        residual=dict(radius_mm=round(r * 1000, 1), rms_mm=round(rms * 1000, 2), points=int(len(P)),
+                      before_trimming=first))),
     tools=dict(python=sys.version.split()[0], numpy=np.__version__))
 root = Path(__file__).resolve().parents[2]
 (root / 'site/assets/models').mkdir(parents=True, exist_ok=True)

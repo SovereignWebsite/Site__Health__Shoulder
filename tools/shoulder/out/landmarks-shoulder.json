@@ -10,11 +10,15 @@
     0.075313
    ],
    "by": "cl-1.health.shoulder@dinis",
-   "method": "least-squares sphere fit to the proximal 60 mm vertices whose normals face medially or upwards (normal . (1, 0.6, 0)/|.| > 0.3), refined twice to the points within 2 mm of the sphere; tools/shoulder/build.py",
+   "method": "least-squares sphere fit to the proximal 60 mm vertices whose normals face medially or upwards (normal . (1, 0.6, 0)/|.| > 0.3), refined twice to the points within 2 mm of the sphere; sensitive to these settings; tools/shoulder/build.py",
    "residual": {
     "radius_mm": 22.9,
     "rms_mm": 0.55,
-    "points": 191
+    "points": 191,
+    "before_trimming": {
+     "points": 257,
+     "rms_mm": 2.13
+    }
    }
   }
  },
