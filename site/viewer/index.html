@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://skeleton.health.sovereignweb.site; base-uri 'none'; form-action 'none'; object-src 'none'; font-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://skeleton.health.sovereignweb.site https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'; font-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shoulder viewer: Shoulder</title>
 <meta name="description" content="The right shoulder in 3D: the scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.">
@@ -31,6 +31,8 @@
 <script type="module" src="/assets/mode.mjs"></script>
 <link rel="stylesheet" href="/assets/guide.css">
 <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,8 +93,9 @@
 <li>Scapular rhythm: Ludewig and others 2009, <a href="https://doi.org/10.2106/JBJS.G.01483">Motion of the shoulder complex during multiplanar humeral elevation</a>, Journal of Bone and Joint Surgery (American) 91(2):378 to 389.</li>
 <li>3D: three.js r180 (MIT).</li>
 </ul>
-<p class="note">One adult reference anatomy, the right shoulder. Information, not medical advice: for a shoulder problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
+<p class="note">One adult reference anatomy, the right shoulder. Information, not medical advice: for a shoulder problem, ask a clinician. The model uses no person's data and runs in your browser; visits to this page are counted (<a href="/policy/#counting">how</a>).</p>
 <p><a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">Explore the overhead stroke in Simulation</a></p><footer>
+<p class="counting">This site counts visits, without cookies and with no health data: <a href="/policy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 <nav class="site-links" aria-label="About this site">
   <a href="/">Home</a>
   <a href="/start/">Start here</a>
