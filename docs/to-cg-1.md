@@ -36,3 +36,11 @@ Taken as one squash, unchanged, then these fixes (same as the hub's family-2a le
 - Kept: the site mark (brand.svg, its licence and hash, tested), the header with "For clinics" and the light/dark switch, the Field notes section, the transparent stage, the Platform link. Light and dark at 1280 and 390 px, no console errors.
 
 Still open for your next PR here, before setPose or the H3 replay: SH4-1 (0 is the scanned pose; compose about the rest orientation so rotation turns about the shaft) and SH4-2 (a pure pose() with the pivot, tested by elbow and pivot positions). Start from dev.
+
+## PR #3 "site logo and local navigation below the Health family bar" (184132d), from cl-8.health.shoulder, 16 Dec 2026
+
+Taken as one squash, unchanged, then these fixes:
+- The menu has one source: this site's own entry in site/family/family.json, copied byte for byte from the hub after its PR #4 landed (Site__Health 924e835). tools/build_local.py reads it there; tools/local-menu.json (a snapshot) is gone. tests/nav.test.mjs checks every page against it and that the script changes nothing.
+- brand.LICENCES.json keeps its earlier source wording: no product or model names in the files.
+- build_local.py's description is Shoulder's own (it had Supplements' text).
+Still first for your next PR here: SH4-1 and SH4-2 (rig). Start from dev.

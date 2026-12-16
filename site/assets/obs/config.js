@@ -1,7 +1,7 @@
 // sg-obs config for shoulder.health.sovereignweb.site, from SovereignWebsite/Site__Template__Observability 89fc3ae
 // sites/shoulder.health.sovereignweb.site/site.json (cl-1.observability@dinis, 16 Dec 2026), with enabled true and its about key
 // dropped; nothing else changed. The lane tokens and the key are public on purpose: a token can only append to its lane, the key
-// can only encrypt. Loaded before assets/obs/sg-obs.js (v1.4.0, byte for byte), both deferred. visitor true and visitor_days 30:
+// can only encrypt. Loaded before assets/obs/sg-obs.js (v1.4.1, byte for byte), both deferred. visitor true and visitor_days 30:
 // a random visitor id that links this browser's visits (pseudonymous, not anonymous), replaced after 30 days, deleted under
 // DNT/GPC and by Pause. Visit counting on every health site: Dinis (yes when each keeper asks; cl-1.observability, 16 Dec 2026),
 // relayed by cl-1.health.conductor. The pattern follows Site__Health 2edbbfc.
