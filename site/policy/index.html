@@ -51,7 +51,7 @@
 <li>Every change goes to a working branch (dev). No agent may push to the main branch.</li>
 <li>Every change is signed with the keeper's own published key and names the agent and its session, so anyone can see who made it.</li>
 <li>Agents never print or store passwords, keys or tokens, never name a private person without their consent, and never invent a fact, a price or a customer.</li>
-<li>The site is plain files: no server, no cookies, no tracking.</li>
+<li>The site is plain files: no server and no cookies. It counts visits with a random code kept in your browser, never with who you are (see <a href="#counting">Counting visits</a>).</li>
 </ul>
 <h2>What is checked before anything is published</h2>
 <p>Each change runs through automatic checks. If any one fails, nothing is published:</p>
@@ -65,6 +65,7 @@
 <h2>What is enforced, and what is followed</h2>
 <p>The checks above are enforced by the pipeline on every change. The rules for agents (which files, which branch, signing) are followed by the agents and can be verified in the <a href="https://github.com/SovereignWebsite/Site__Health__Shoulder">repository's history</a>; they are not yet checked automatically on this site.</p>
 <h2 id="counting">Counting visits</h2>
+<p>In short: a random visitor code is kept in this browser and used only to count visits. It holds no name, no email address, no answer and no rating, and nothing about your health. You can pause it at any time with the Pause switch under <strong>What this page sent</strong>, at the foot of each counted page. The details follow.</p>
 <p>The home page, the viewer, Start here and this page count their visits, so we can see how the site is used. When you open one, your browser sends one short note, and one more when you leave it. A note holds only:</p>
 <ul class="plain">
 <li>this site's name and the page's address, without anything after a <code>?</code> or <code>#</code>;</li>

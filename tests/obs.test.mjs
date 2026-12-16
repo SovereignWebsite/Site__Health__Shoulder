@@ -44,3 +44,12 @@ test('counted pages load config then sg-obs, deferred, with the panel; the other
   for (const p of QUIET) assert.ok(!read(p).includes('/assets/obs/'), p);
   assert.ok(read('site/policy/index.html').includes('<h2 id="counting">Counting visits</h2>'));
 });
+
+test('the policy says plainly what is counted, and no page claims "no tracking"', () => {
+  const p = read('site/policy/index.html');
+  assert.ok(p.includes('a random visitor code is kept in this browser and used only to count visits. It holds no name, no email address, no answer and no rating'));
+  assert.ok(p.includes('Pause switch'));
+  for (const f of ['site/index.html', 'site/viewer/index.html', 'site/start/index.html', 'site/policy/index.html']) {
+    assert.ok(!/no tracking/i.test(read(f)), f);
+  }
+});
