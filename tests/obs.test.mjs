@@ -53,3 +53,14 @@ test('the policy says plainly what is counted, and no page claims "no tracking"'
     assert.ok(!/no tracking/i.test(read(f)), f);
   }
 });
+
+test('the policy names every query key sg-obs reads, and the viewer does not claim nothing is kept (review SH-R1, SH-R3)', () => {
+  const js = read('site/assets/obs/sg-obs.js');
+  const keys = [...js.matchAll(/q\.get\('([a-z_]+)'\)/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 3);
+  const p = read('site/policy/index.html');
+  for (const k of keys) assert.ok(p.includes(k === 'via' ? '<code>?via=</code>' : `<code>${k}</code>`), k);
+  const v = read('site/viewer/index.html');
+  assert.ok(!v.includes("No person's data is used or kept"));
+  assert.ok(v.includes('visits to this page are counted (<a href="/policy/#counting">how</a>)'));
+});
