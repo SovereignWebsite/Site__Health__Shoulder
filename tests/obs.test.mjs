@@ -1,4 +1,4 @@
-// Visit counting: sg-obs v1.4.0 byte for byte, its config as cl-1.observability set it, and only on the counted pages.
+// Visit counting: sg-obs v1.4.1 byte for byte, its config as cl-1.observability set it, and only on the counted pages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,9 +11,9 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const COUNTED = ['site/index.html', 'site/viewer/index.html', 'site/start/index.html', 'site/policy/index.html'];
 const QUIET = ['site/admin/index.html', 'site/agents/index.html'];
 
-test('sg-obs.js is v1.4.0 byte for byte (Site__Template__Observability client/v1.4.0)', () => {
+test('sg-obs.js is v1.4.1 byte for byte (Site__Template__Observability client/v1.4.1, f393b7a)', () => {
   const h = createHash('sha256').update(readFileSync(join(root, 'site/assets/obs/sg-obs.js'))).digest('hex');
-  assert.equal(h, 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b');
+  assert.equal(h, '00243a8e32c03a6f9e3c2264c35f39f547a69ee61a736a99fd7fe4a01d454223');
 });
 
 test('the config is the template site.json with enabled true, and nothing that widens a note', () => {
