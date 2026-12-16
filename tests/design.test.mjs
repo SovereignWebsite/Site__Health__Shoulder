@@ -10,12 +10,16 @@ const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 test('no stylesheet outside /family/ restyles the family bar (teal band, no generated text; hub F1, F2)', () => {
-  const dirs = ['site/assets', 'site/viewer', 'site/policy', 'site'];
-  for (const d of dirs) {
-    for (const f of readdirSync(join(root, d)).filter((n) => n.endsWith('.css'))) {
-      const css = read(join(d, f)).replace(/\/\*[\s\S]*?\*\//g, '');
-      assert.ok(!css.includes('.health-sites'), `${d}/${f}`);
-    }
+  const walk = (d) => readdirSync(join(root, d), { withFileTypes: true }).flatMap((e) => {
+    const p = join(d, e.name);
+    if (e.isDirectory()) return p === join('site', 'family') ? [] : walk(p);
+    return e.name.endsWith('.css') ? [p] : [];
+  });
+  const sheets = walk('site');
+  assert.ok(sheets.length > 3);
+  for (const f of sheets) {
+    const css = read(f).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.ok(!css.includes('.health-sites'), f);
   }
 });
 
