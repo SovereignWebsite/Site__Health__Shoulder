@@ -33,9 +33,9 @@ test('every page under the family bar carries the hub menu for this site, in ord
   assert.ok(!existsSync(join(root, 'tools/local-menu.json')), 'the menu has one source: family.json');
 });
 
-test('tools/build_local.py is idempotent on the committed pages', () => {
+test('tools/build_local.py --check finds every page up to date, and writes nothing (review note)', () => {
   const before = pages('site').map((p) => read(p)).join('\n');
-  execFileSync('python3', ['-I', join(root, 'tools/build_local.py')]);
+  execFileSync('python3', ['-I', join(root, 'tools/build_local.py'), '--check']);
   assert.equal(pages('site').map((p) => read(p)).join('\n'), before);
 });
 

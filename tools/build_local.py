@@ -2,11 +2,14 @@
 
 The menu is this site's own entry ("id": "shoulder") in site/family/family.json, which is
 copied byte for byte from Site__Health; nothing else is read, so the two cannot drift.
-Run: python3 tools/build_local.py, then bash tools/check.sh. tests/nav.test.mjs checks the result.
+Run: python3 tools/build_local.py, then bash tools/check.sh; --check writes nothing and fails if a page is out of date. tests/nav.test.mjs checks the result.
 """
 from pathlib import Path
 from html import escape
-import json, re
+import json, re, sys
+
+check = '--check' in sys.argv  # report pages that would change; write nothing
+stale = []
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'site'
@@ -39,4 +42,9 @@ for page in sorted(site.rglob('*.html')):
     source = re.sub(r'<header class="(?:top|mast)(?: guide-head)?">.*?</header>', replace_header, source, count=1, flags=re.S)
     if 'assets/local-nav.css' not in source:
         source = source.replace('</head>', '<link rel="stylesheet" href="/assets/local-nav.css">\n</head>', 1)
-    page.write_text(source)
+    if source != page.read_text():
+        stale.append(page.relative_to(root).as_posix())
+        if not check:
+            page.write_text(source)
+if check and stale:
+    sys.exit('out of date: ' + ', '.join(stale))
