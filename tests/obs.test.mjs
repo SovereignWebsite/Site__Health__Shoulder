@@ -64,3 +64,12 @@ test('the policy names every query key sg-obs reads, and the viewer does not cla
   assert.ok(!v.includes("No person's data is used or kept"));
   assert.ok(v.includes('visits to this page are counted (<a href="/policy/#counting">how</a>)'));
 });
+
+test('the core "never" line says what Dinis approved, in abp.json, the quality check and CLAUDE.md (SH-R2)', () => {
+  const line = 'add a server or cookies, or tracking beyond the visit counting described at /policy/#counting (a random visitor code, nothing identifying)';
+  const abp = JSON.parse(read('site/policy/abp.json'));
+  assert.ok(abp.roles.keeper.never.includes(line));
+  assert.ok(!abp.roles.keeper.never.includes('add a server, cookies or tracking'));
+  assert.ok(read('.github/ci/quality.mjs').includes(JSON.stringify(line)));
+  assert.ok(read('CLAUDE.md').includes('no tracking beyond the visit counting described at /policy/#counting'));
+});
