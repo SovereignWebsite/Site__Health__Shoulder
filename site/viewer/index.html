@@ -22,11 +22,13 @@
 <meta name="twitter:description" content="The right shoulder in 3D: the scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.">
 <meta name="twitter:image" content="https://shoulder.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://shoulder.health.sovereignweb.site/viewer/">
-<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="viewer.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
 <script type="module" src="viewer.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,10 +57,7 @@
     <a href="/start/">Start here</a>
   </nav>
 </header>
-<main id="main" class="viewer-main">
-<h1>The shoulder in 3D</h1>
-<p>The right scapula (shoulder blade), clavicle (collarbone) and humerus (upper arm bone) of one adult reference anatomy, with the top of the breastbone and the first three ribs faded behind them. Click or tap a bone to name it. Drag to turn the view; scroll or pinch to zoom.</p>
-<div class="stage-wrap">
+<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Shoulder · Right side</div><h1>Turn the <em>upper arm.</em></h1><p>Rotate the humerus in its socket. Try one direction at a time.</p><label for="arm-flex">Flexion (negative: extension)</label> <output for="arm-flex" id="arm-flex-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-flex" disabled><label for="arm-add">Adduction (negative: abduction, out to the side)</label> <output for="arm-add" id="arm-add-out">0°</output><input type="range" min="-120" max="90" value="0" id="arm-add" disabled><label for="arm-rot">Internal rotation (negative: external)</label> <output for="arm-rot" id="arm-rot-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-rot" disabled><button type="button" id="neutral" disabled>Reset arm</button><p class="fine">Slider limits from <a href="https://github.com/opensim-org/opensim-models/blob/d9b05d4/Models/Rajagopal/Rajagopal2016.osim">Rajagopal 2016</a> (arm_flex_r, arm_add_r and arm_rot_r). These are model limits. The shoulder blade stays fixed.</p><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="stage-wrap">
   <canvas id="stage" class="stage" aria-label="3D view of the right shoulder: scapula, clavicle and humerus" role="img"></canvas>
   <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
   <p id="status" class="status" aria-live="polite">Loading the bones.</p>
@@ -69,12 +68,14 @@
   <button type="button" data-view="side">Side (lateral)</button>
   <button type="button" data-view="above">From above</button>
   <button type="button" data-view="glenoid">Into the socket</button>
-</div>
+</div></div></div><h2 id="movement">Field notes</h2>
+<p>The right scapula (shoulder blade), clavicle (collarbone) and humerus (upper arm bone) of one adult reference anatomy, with the top of the breastbone and the first three ribs faded behind them. Click or tap a bone to name it. Drag to turn the view; scroll or pinch to zoom.</p>
+
 <p class="hint">"Into the socket" fades the humerus and looks at the glenoid, the shallow socket on the scapula that the head of the humerus sits against.</p>
 <h2>What this version shows, and what it does not</h2>
 <ul class="plain">
-<li><strong>Still bones, as scanned.</strong> No joint moves yet. The next version adds the three shoulder rotations of the Rajagopal 2016 model, which the Simulation site uses: arm_flex_r (flexion positive), arm_add_r (adduction positive, abduction negative) and arm_rot_r (internal rotation positive).</li>
-<li><strong>The scapula and clavicle will not move with the arm in that version.</strong> The Rajagopal model has no scapula or clavicle of its own: its shoulder is one ball-and-socket joint between the humerus and the trunk, and its authors note that it does not capture complex scapular motion (Rajagopal and others 2016, section II.A). In a person the shoulder blade also turns as the arm rises: Ludewig and others 2009 measured about 2.1 to 2.4 degrees of humerus movement for each degree of scapular upward rotation. A labelled approximation of that may follow later.</li>
+<li>The upper arm turns about a fitted centre. Combined angles can cause overlap. The model has no collision detection.</li>
+<li><strong>The scapula and clavicle stay fixed as the arm moves.</strong> The Rajagopal model has no scapula or clavicle of its own: its shoulder is one ball-and-socket joint between the humerus and the trunk, and its authors note that it does not capture complex scapular motion (Rajagopal and others 2016, section II.A). In a person the shoulder blade also turns as the arm rises: Ludewig and others 2009 measured about 2.1 to 2.4 degrees of humerus movement for each degree of scapular upward rotation. A labelled approximation of that may follow later.</li>
 <li><strong>The humeral head centre</strong> is fitted here as the centre of a sphere matched to the joint surface of the humerus (radius about 23 mm). Of the 257 surface points first chosen, the 191 within 2 mm of the sphere fit it to within about 0.6 mm (root mean square); all 257 fit to within about 2.1 mm. The centre depends on how those points are chosen, so the settings are fixed and recorded with it. It lies about 1 mm off the glenoid surface in this anatomy, so the bones sit together as scanned.</li>
 <li><strong>Not modelled:</strong> cartilage, the labrum, ligaments, muscles and the rotator cuff.</li>
 </ul>
@@ -87,7 +88,7 @@
 <li>3D: three.js r180 (MIT).</li>
 </ul>
 <p class="note">One adult reference anatomy, the right shoulder. Information, not medical advice: for a shoulder problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
-<footer>
+<p><a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">Explore the overhead stroke in Simulation</a></p><footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/">Home</a>
   <a href="/start/">Start here</a>

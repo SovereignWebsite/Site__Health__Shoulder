@@ -1,9 +1,10 @@
 // The shoulder viewer, v0.1: the right scapula, clavicle and faded chest-wall context (BodyParts3D 4.0, built by
 // tools/shoulder/build.py) and the health family's shared right humerus, loaded from the Skeleton site and checked
-// against its sha256 pin in /assets/models/parts.json before it is parsed. Still bones; no rig yet.
+// against its sha256 pin in /assets/models/parts.json before it is parsed. Rotation about the fitted head, fixed girdle.
 // Everything runs in the browser; nothing is stored. Orbit and picking follow Site__Health__Elbow's viewer.
 import * as THREE from '../assets/vendor/three/0.180.0/three.module.min.js';
 import { loadPinned } from './pinned.mjs';
+import { ARM, clamp } from './rig.mjs';
 
 const MODEL = '../assets/models/shoulder-right.json';
 const PARTS = '../assets/models/parts.json';
@@ -158,11 +159,13 @@ async function main() {
   for (const [name, bone] of Object.entries(data.bones)) addBone(name, bone, bone.role === 'context');
   for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
   setView('front');
+  if (!document.querySelector('#arm-flex')) { status.textContent = ''; return; }
   status.textContent = 'Loading the shared humerus from the Skeleton site.';
   const part = parts.parts.find((p) => p.id === 'humerus/right/v1');
   try {
     const h = await loadPinned(part);
     addBone('humerus', h, false);
+    wireShoulder(meshes.humerus);
     status.textContent = '';
     setView('front');
   } catch (err) {
@@ -171,3 +174,27 @@ async function main() {
   }
 }
 main();
+
+// Axes, order and limits: rig.mjs (OpenSim +X forward, +Y up, +Z right; family +X left, +Y up, +Z forward).
+// Compose body-fixed rotations about the fitted centre. The girdle stays fixed.
+function wireShoulder(arm) {
+  const inputs = ARM.map((c) => $(c.input))
+  const toHead = new THREE.Matrix4().makeTranslation(...HEAD)
+  const fromHead = toHead.clone().invert()
+  arm.matrixAutoUpdate = false
+  function update(){
+    arm.matrix.copy(toHead)
+    inputs.forEach((input,i)=>{
+      $(input.id+'-out').value = input.value+'°'
+      arm.matrix.multiply(new THREE.Matrix4().makeRotationAxis(
+        new THREE.Vector3(...ARM[i].axis), THREE.MathUtils.degToRad(clamp(ARM[i], input.valueAsNumber))))
+    })
+    arm.matrix.multiply(fromHead)
+    arm.matrixWorldNeedsUpdate = true
+    render()
+  }
+  for(const input of inputs){ input.disabled=false; input.addEventListener('input',update) }
+  $('neutral').disabled=false
+  $('neutral').onclick=()=>{for(const input of inputs) input.value='0';update()}
+  update()
+}

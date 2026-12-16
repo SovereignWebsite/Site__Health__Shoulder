@@ -25,6 +25,10 @@
 <link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/viewer/viewer.css">
+<script type="module" src="/viewer/viewer.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,12 +58,18 @@
     <a href="/agents/">Use with your AI</a>
   </nav>
 </header>
-<main id="main">
-<div class="mark">shoulder.health.sovereignweb.site</div>
-<h1>Shoulder</h1>
-<p>Zoomed-in 3D diagrams and animations of the shoulder, for biomechanics. Client-side only; no person's data in the repository.</p>
-<p><a href="/viewer/">Open the shoulder in 3D</a>: the right scapula, clavicle and humerus of one adult reference anatomy, with the bones named. Information, not medical advice.</p>
-<h2>Health family</h2>
+<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Shoulder · Right side</div><h1>Inside the <em>shoulder.</em></h1><p>Find the socket on the right shoulder blade. Open the viewer to add the shared upper arm bone and move it.</p><div class="rail"><a class="go" href="/viewer/">Move the arm</a><a href="https://sovereignwebsite.github.io/Site__Health__Platform/">Build your own</a></div><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="stage-wrap">
+  <canvas id="stage" class="stage" aria-label="3D view of the right shoulder: scapula and clavicle" role="img"></canvas>
+  <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
+  <p id="status" class="status" aria-live="polite">Loading the bones.</p>
+</div>
+<div class="views" role="group" aria-label="Views">
+  <button type="button" data-view="front">Front</button>
+  <button type="button" data-view="back">Back</button>
+  <button type="button" data-view="side">Side (lateral)</button>
+  <button type="button" data-view="above">From above</button>
+  <button type="button" data-view="glenoid">Into the socket</button>
+</div></div></div><h2>Field notes</h2><p>Drag to turn the model. Pick the scapula or clavicle to see its name. Choose Into the socket to look along the joint. This adult reference shows bones only.</p><p>Adapted from BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/assets/models/LICENCES.json">Anatomy credits</a>. Educational illustration only.</p><p><a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">Explore the overhead stroke in Simulation</a></p><h2>Health family</h2>
 <!-- health-family-list: from /family/family.json (version 1) -->
 <ul class="plain">
 <li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
