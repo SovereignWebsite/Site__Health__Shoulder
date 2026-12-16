@@ -28,3 +28,11 @@ For your next PRs here (plan.md steps 4 and 5):
 - A setPose({arm_flex_r, arm_add_r, arm_rot_r}) entry point, like the other cast characters.
 - The H3 replay: Simulation's series at Site__Health__Simulation dev 7a6d8db, site/runs/h3-tier-b/series-shoulder-0p36-0p25-100.json. Quote the external rotation peak as late in the stroke (sample 54 of 60 in the baseline), not at impact. Keep the SYNTHETIC label.
 - Start from dev once this lands.
+
+## PR #2 "Shoulder identity, Field Guide and Motion Lab" (934e1af), from cl-8.health.shoulder, 16 Dec 2026
+
+Taken as one squash, unchanged, then these fixes (same as the hub's family-2a lessons, Site__Health ec035ce):
+- The family bar is the family file's alone: the teal band and white links on every site. The `body:has(.guide-head) .health-sites` rules are gone from site/assets/guide.css, with the generated "Sovereign " text and the pulse mark on the first link. pulse.svg is no longer shipped. tests/design.test.mjs fails if any stylesheet outside /family/ names `.health-sites`.
+- Kept: the site mark (brand.svg, its licence and hash, tested), the header with "For clinics" and the light/dark switch, the Field notes section, the transparent stage, the Platform link. Light and dark at 1280 and 390 px, no console errors.
+
+Still open for your next PR here, before setPose or the H3 replay: SH4-1 (0 is the scanned pose; compose about the rest orientation so rotation turns about the shaft) and SH4-2 (a pure pose() with the pivot, tested by elbow and pivot positions). Start from dev.

@@ -29,6 +29,8 @@
 <script type="module" src="viewer.mjs"></script>
 <link rel="stylesheet" href="/assets/surface.css">
 <script type="module" src="/assets/mode.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,14 +52,16 @@
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<header class="top">
+<header class="top guide-head">
   <a class="name" href="/">Shoulder</a>
   <nav class="own" aria-label="This site">
     <a href="/viewer/" aria-current="page">Viewer</a>
     <a href="/start/">Start here</a>
   </nav>
+<a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics ↗</a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
 </header>
-<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Shoulder · Right side</div><h1>Turn the <em>upper arm.</em></h1><p>Rotate the humerus in its socket. Try one direction at a time.</p><label for="arm-flex">Flexion (negative: extension)</label> <output for="arm-flex" id="arm-flex-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-flex" disabled><label for="arm-add">Adduction (negative: abduction, out to the side)</label> <output for="arm-add" id="arm-add-out">0°</output><input type="range" min="-120" max="90" value="0" id="arm-add" disabled><label for="arm-rot">Internal rotation (negative: external)</label> <output for="arm-rot" id="arm-rot-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-rot" disabled><button type="button" id="neutral" disabled>Reset arm</button><p class="fine">Slider limits from <a href="https://github.com/opensim-org/opensim-models/blob/d9b05d4/Models/Rajagopal/Rajagopal2016.osim">Rajagopal 2016</a> (arm_flex_r, arm_add_r and arm_rot_r). These are model limits. The shoulder blade stays fixed. 0° on each slider is the arm as scanned, not the model's own zero: the scanned arm hangs about 10° out to the side, so the adduction reading is about 12° off Rajagopal's, and rotation turns about the vertical, not yet about the bone's own axis.</p><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="stage-wrap">
+<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Shoulder · Right side</div><h1>Turn the <em>upper arm.</em></h1><p>Rotate the humerus in its socket. Try one direction at a time.</p><label for="arm-flex">Flexion (negative: extension)</label> <output for="arm-flex" id="arm-flex-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-flex" disabled><label for="arm-add">Adduction (negative: abduction, out to the side)</label> <output for="arm-add" id="arm-add-out">0°</output><input type="range" min="-120" max="90" value="0" id="arm-add" disabled><label for="arm-rot">Internal rotation (negative: external)</label> <output for="arm-rot" id="arm-rot-out">0°</output><input type="range" min="-90" max="90" value="0" id="arm-rot" disabled><button type="button" id="neutral" disabled>Reset arm</button><p class="fine">Slider limits from <a href="https://github.com/opensim-org/opensim-models/blob/d9b05d4/Models/Rajagopal/Rajagopal2016.osim">Rajagopal 2016</a> (arm_flex_r, arm_add_r and arm_rot_r). These are model limits. The shoulder blade stays fixed. 0° on each slider is the arm as scanned, not the model's own zero: the scanned arm hangs about 10° out to the side, so the adduction reading is about 12° off Rajagopal's, and rotation turns about the vertical, not yet about the bone's own axis.</p></div><div><div class="stage-wrap">
   <canvas id="stage" class="stage" aria-label="3D view of the right shoulder: scapula, clavicle and humerus" role="img"></canvas>
   <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
   <p id="status" class="status" aria-live="polite">Loading the bones.</p>
