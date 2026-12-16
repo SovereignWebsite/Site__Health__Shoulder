@@ -40,3 +40,12 @@ test('home and viewer load the guide styles and the site mark; the home page kee
   }
   assert.ok(read('site/index.html').includes('<small>Field notes</small>'));
 });
+
+test('the guide focus ring stays off the family bar (review SD-R2: rust on teal is about 1.6:1)', () => {
+  const css = read('site/assets/guide.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of css.matchAll(/([^{}]*):focus-visible[^{}]*\{/g)) {
+    const sel = m[1].trim();
+    assert.match(sel, /:is\(header\.guide-head,main,\.family-credit\)\s*$/, sel);
+  }
+  assert.ok(css.includes(':is(header.guide-head,main,.family-credit) :focus-visible'));
+});
