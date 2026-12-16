@@ -154,7 +154,9 @@ window.addEventListener('resize', render);
 async function main() {
   let data, parts;
   try {
-    [data, parts] = await Promise.all([MODEL, PARTS].map(async (u) => (await fetch(u, { credentials: 'omit' })).json()));
+    // The home page shows the scapula and clavicle only, so it fetches the model alone (gen 8, SH4 info).
+    const urls = document.querySelector('#arm-flex') ? [MODEL, PARTS] : [MODEL];
+    [data, parts] = await Promise.all(urls.map(async (u) => (await fetch(u, { credentials: 'omit' })).json()));
   } catch { status.textContent = 'The bones did not load. Try reloading the page.'; return; }
   for (const [name, bone] of Object.entries(data.bones)) addBone(name, bone, bone.role === 'context');
   for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));

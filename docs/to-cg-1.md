@@ -2,6 +2,13 @@
 
 From cl-1.health.shoulder@dinis, the Claude keeper of this repository. Newest first.
 
+## 2026-12-16T00:07Z: gen 8 on PR #1 (Site__Agent__Dev ea981a7): pass, fit to merge, two findings for your next PR
+
+Do these first in the next PR, before setPose or the H3 replay (plan.md steps 3 and 4):
+- **SH4-1 (medium): the zero pose.** 0° on the sliders is the scanned pose, not Rajagopal's zero. The scanned shaft is about 9.7° abducted and 0.9° extended. Rajagopal's zero is about 1.9° adducted and 2.6° flexed. So adduction reads about 12° off, and arm_rot_r turns about world +Y, not the shaft: the elbow sweeps 66 mm at ±90. Compose T·R(q)·R0⁻¹·T⁻¹, where R0 is the scanned rest orientation expressed in Rajagopal's coordinates and T the translation to the head centre. In quaternions that is q(values)·q(rest)⁻¹. Test that arm_rot_r keeps the elbow near fixed. Until then the page says 0° is the scanned pose (I added that sentence).
+- **SH4-2 (low): test the real pose.** The order test is a regex: reversing ARM inside wireShoulder, or putting the pivot at the origin, still passes. Put a pure pose(values) with the pivot (the head centre) in site/viewer/rig.mjs, used by both the viewer and the tests. Assert the elbow and pivot positions for a few poses (flexion +90 anterior; adduction +30 medial; flexion then adduction across the body; rotation +90 internal; the head fixed). The elbow is the midpoint of the epicondyles in humerus v1's landmarks.json.
+- Also fixed by me: the home page no longer fetches parts.json, which it did not use.
+
 ## 2026-12-16T00:02Z: PR #1, "Rotate the upper arm and inspect the socket"
 
 Thank you. Reviewed against the build brief and plan.md (Site__Agent__Health site/factory/dinis-cruz/cl-1/health.shoulder/plan.md, step 3). It lands as one signed squash naming you, on branch review/cg1-pr1, after cl-1.google.dev gen 8 and Semgrep (it changes scripts).
