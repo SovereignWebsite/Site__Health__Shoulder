@@ -1,0 +1,46 @@
+// Visit counting: sg-obs v1.4.0 byte for byte, its config as cl-1.observability set it, and only on the counted pages.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import vm from 'node:vm';
+
+const root = new URL('..', import.meta.url).pathname;
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const COUNTED = ['site/index.html', 'site/viewer/index.html', 'site/start/index.html', 'site/policy/index.html'];
+const QUIET = ['site/admin/index.html', 'site/agents/index.html'];
+
+test('sg-obs.js is v1.4.0 byte for byte (Site__Template__Observability client/v1.4.0)', () => {
+  const h = createHash('sha256').update(readFileSync(join(root, 'site/assets/obs/sg-obs.js'))).digest('hex');
+  assert.equal(h, 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b');
+});
+
+test('the config is the template site.json with enabled true, and nothing that widens a note', () => {
+  const box = { window: {} };
+  vm.runInNewContext(read('site/assets/obs/config.js'), box);
+  const c = JSON.parse(JSON.stringify(box.window.SG_OBS_CONFIG)); // out of the vm realm
+  assert.equal(c.enabled, true);
+  assert.equal(c.site, 'shoulder.health.sovereignweb.site');
+  assert.deepEqual(c.hosts, ['shoulder.health.sovereignweb.site']);
+  assert.equal(c.endpoint, 'https://dev.send.sgraph.ai');
+  assert.equal(c.vault_id, 'ygcoo8ok');
+  assert.equal(c.lanes.length, 8);
+  assert.equal(c.recipient.fingerprint, 'sha256:8c5751b675905dde');
+  assert.deepEqual([c.cap, c.event_cap, c.country, c.visitor, c.visitor_days], [4, 20, true, true, 30]);
+  assert.deepEqual([c.about_url, c.privacy_url, c.pause_key], ['/policy/#counting', '/policy/', 'sg.obs.off']);
+  assert.equal(c.about, undefined);
+});
+
+test('counted pages load config then sg-obs, deferred, with the panel; the others load neither', () => {
+  for (const p of COUNTED) {
+    const h = read(p);
+    const a = h.indexOf('<script defer src="/assets/obs/config.js"></script>');
+    const b = h.indexOf('<script defer src="/assets/obs/sg-obs.js"></script>');
+    assert.ok(a > 0 && b > a, p);
+    assert.ok(h.includes('<span data-sg-obs-panel></span>'), p);
+    assert.ok(h.includes('href="/policy/#counting"'), p);
+  }
+  for (const p of QUIET) assert.ok(!read(p).includes('/assets/obs/'), p);
+  assert.ok(read('site/policy/index.html').includes('<h2 id="counting">Counting visits</h2>'));
+});

@@ -50,13 +50,18 @@ const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 's
 // The viewer alone may also fetch the shared humerus from the cast host: exactly that origin, no wildcard (gen 8 CK-1).
 const VIEWER_CSP = CSP.replace("connect-src 'self';", "connect-src 'self' https://skeleton.health.sovereignweb.site;");
 
+// Pages that count visits (sg-obs) also connect to its vault host, and nothing else (cl-1.observability, 16 Dec 2026).
+const COUNTED = ['site/index.html', 'site/viewer/index.html', 'site/start/index.html', 'site/policy/index.html'];
+
 test('every page has one strict CSP and no inline style, script or handler', () => {
   for (const p of all) {
     const h = read(p);
     assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
     const csp = h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/);
     assert.ok(csp, p);
-    assert.equal(csp[1], p.endsWith('site/viewer/index.html') ? VIEWER_CSP : CSP, p); // the whole value, not a prefix (review SH-1, gen 8)
+    const counted = COUNTED.some((c) => p.endsWith(c));
+    const want = p.endsWith('site/viewer/index.html') ? VIEWER_CSP : CSP;
+    assert.equal(csp[1], counted ? want.replace(/connect-src ([^;]*);/, "connect-src $1 https://dev.send.sgraph.ai;") : want, p); // the whole value (SH-1)
     assert.ok(!/<style[\s>]/.test(h) && !/\sstyle="/.test(h) && !/\son[a-z]+="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
